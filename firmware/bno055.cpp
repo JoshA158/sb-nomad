@@ -125,7 +125,7 @@ void readBNO(void *parameter) {
     }
 }
 
-// Standalone entry point -- brings up just enough of the system (I2C bus,
+// Standalone entry point brings up just enough of the system (I2C bus,
 // BNO055 device, and the readBNO task) to run this module on its own.
 // In the full firmware this init logic lives in the shared app_main() in
 // main.cpp alongside motor/UART setup; it's reproduced here only so this
