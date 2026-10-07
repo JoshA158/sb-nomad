@@ -1,0 +1,16 @@
+.pio/
+.vscode/
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.bag
+*.db3
+*.mcap
+secrets.h
+.env
+managed_components/
