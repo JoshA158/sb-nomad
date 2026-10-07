@@ -15,14 +15,31 @@ A two-wheeled self-balancing robot that maps its surroundings in real time. An E
 
 <!-- TODO: fill in after measuring. See docs/testing.md for the measurement method. -->
 
-| Metric | Before | After | How measured |
-|--------|--------|-------|--------------|
-| Balance-loop jitter | TODO µs | TODO µs | GPIO toggle + logic analyzer |
-| Balance loop rate | n/a | 100 Hz | Logic analyzer |
-| Stepper pulse jitter | TODO ns | TODO ns | Oscilloscope, STEP pin period statistics |
-| Map update rate | n/a | TODO Hz | `ros2 topic hz /map` |
-| Mapped area | n/a | TODO m² | Occupancy grid cell count × resolution |
-| Mapping error with tilt compensation | TODO | TODO | Same space mapped with node on vs. bypassed |
+### Firmware: balancing and motor control
+
+Comparison of the three stepper backends used during development.
+
+| Metric | AccelStepper | FastAccelStepper | ESP-IDF + RMT |
+|---|---|---|---|
+| Control loop rate | — | — | 100 Hz (IMU data-ready → task notification) |
+| Control loop period jitter (σ / worst case) | — | — | TBD |
+| Motor stall events (per 5-min bench profile) | TBD | TBD | TBD (target: 0) |
+| Longest step gap while moving | TBD | TBD (~0.5–1 s observed) | TBD |
+| Stall events during balancing (per 5 min) | TBD | TBD | TBD (target: 0) |
+| Step-interval jitter (CV) at low / mid / high speed | TBD | TBD | TBD |
+| Motion quality (video) | Choppy | Smooth, periodic stalls | Smooth, no stalls |
+
+### Software: SLAM and mapping
+
+Effect of the `ScanRectifier` tilt-compensation node on 2D SLAM (SLAM Toolbox + rf2o laser odometry, level maze floor).
+
+| Metric | Without tilt compensation | With tilt compensation |
+|---|---|---|
+| Map dimensional error vs. measured maze (mean / max) | TBD | TBD |
+| Wall thickness in map (straight walls) | TBD | TBD |
+| Phantom obstacles (false occupied cells in known-free space) | TBD | TBD |
+| Odometry drift (end-point error after returning to start) | TBD | TBD |
+| Map quality (image) | TBD | TBD |
 
 ## System Architecture
 
