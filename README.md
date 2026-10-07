@@ -18,7 +18,7 @@ A two-wheeled self-balancing robot that maps its surroundings in real time. An E
 | Metric | Before | After | How measured |
 |--------|--------|-------|--------------|
 | Balance-loop jitter | TODO µs | TODO µs | GPIO toggle + logic analyzer |
-| Balance loop rate | n/a | TODO Hz | Logic analyzer |
+| Balance loop rate | n/a | 100 Hz | Logic analyzer |
 | Stepper pulse jitter | TODO ns | TODO ns | Oscilloscope, STEP pin period statistics |
 | Map update rate | n/a | TODO Hz | `ros2 topic hz /map` |
 | Mapped area | n/a | TODO m² | Occupancy grid cell count × resolution |
