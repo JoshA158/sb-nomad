@@ -61,8 +61,8 @@ The ESP32 owns everything with hard timing: IMU reads, the PID balance loop, and
 - **Compute:** ESP32 (balance control) and Raspberry Pi 5 (SLAM)
 - **IMU:** BNO055
 - **Actuators:** stepper motors driven from the ESP32's RMT peripheral <!-- TODO: motor and driver models -->
-- **Lidar:** <!-- TODO: model (a YDLIDAR driver is used) -->
-- **Power:** <!-- TODO: battery and regulation -->
+- **Lidar:** YD-LIDAR T-Mini plus
+- **Power:** Ovonic 4s 14.8V 1550mAh LiPo Battery
 - **Custom PCBs:** see [`hardware/`](hardware/) <!-- TODO: add schematic PDF and BOM -->
 
 ## Repository Layout
